@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d17">
+<title>Global Market Dashboard｜全球金融市場</title>
+<style>
+:root{--bg:#080d17;--panel:#101827;--panel2:#131f31;--line:#223149;--text:#e8eef8;--muted:#91a1b8;--green:#35d39a;--red:#ff6b78;--gold:#e8bd69;--blue:#71a9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#14243a 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,"Noto Sans TC",system-ui,-apple-system,sans-serif}
+header{padding:24px clamp(16px,4vw,54px) 18px;border-bottom:1px solid var(--line);background:#0b1220cc}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#4e8cff,#1d3762);display:grid;place-items:center;font-weight:900;font-size:19px;box-shadow:0 8px 25px #24539a55}
+h1{font-size:clamp(18px,2.5vw,25px);margin:0;letter-spacing:.04em}.sub{font-size:12px;color:var(--muted);margin-top:4px}.status{font-size:12px;color:#9be7c8;border:1px solid #24664e;background:#102c25;padding:7px 11px;border-radius:30px}
+main{max-width:1440px;margin:auto;padding:22px clamp(14px,3vw,42px) 50px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 0 13px}.section-head h2{font-size:16px;margin:0;letter-spacing:.04em}.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.tag{font-size:10px;color:#a9bdd8;border:1px solid var(--line);border-radius:20px;padding:5px 9px}
+.ticker{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0d1523;min-height:48px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.quote-card{min-width:0;background:linear-gradient(160deg,#131f31,#0e1725);border:1px solid var(--line);border-radius:13px;padding:13px 13px 8px;transition:.2s}.quote-card:hover{border-color:#46658d;transform:translateY(-2px)}.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}.card-name{font-size:13px;font-weight:700}.card-symbol{font-size:10px;color:var(--muted);margin-top:3px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 9px #35d39a88}
+.tv-mini{height:145px;width:100%;overflow:hidden}.tv-mini .tradingview-widget-container,.tv-mini .tradingview-widget-container__widget{height:100%;width:100%}
+.feature{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.8fr);gap:14px}.panel{background:linear-gradient(160deg,#121e30,#0d1624);border:1px solid var(--line);border-radius:14px;overflow:hidden}.panel-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.panel-head strong{font-size:13px}.panel-head span{font-size:10px;color:var(--muted)}.chart{height:490px}.chart iframe{width:100%;height:100%;border:0}
+.vix-box{padding:18px}.vix-title{font-size:12px;color:#c4a8e6}.vix-number{font-size:35px;font-weight:750;letter-spacing:-.04em;margin:9px 0 2px}.vix-note{font-size:11px;color:var(--muted);line-height:1.7}.scale{height:8px;border-radius:20px;background:linear-gradient(90deg,#2ebc8b 0 25%,#c7b75c 25% 50%,#e88b50 50% 75%,#dc5268 75%);margin:18px 0 7px;position:relative}.scale:after{content:"";position:absolute;left:25%;top:-4px;width:2px;height:16px;background:white;opacity:.8}.scale-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:9px}.vix-levels{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}.level{padding:10px;background:#0b1421;border:1px solid var(--line);border-radius:9px}.level b{display:block;font-size:13px}.level small{font-size:10px;color:var(--muted)}
+.disclaimer{margin-top:24px;padding:13px 15px;border:1px solid #594b2c;background:#211d14;border-radius:10px;color:#c9b98f;font-size:11px;line-height:1.7}
+footer{border-top:1px solid var(--line);padding:18px;text-align:center;color:#708098;font-size:10px}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.feature{grid-template-columns:1fr}.chart{height:420px}}
+@media(max-width:680px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.quote-card{padding:10px 8px 5px}.tv-mini{height:130px}.chart{height:390px}.section-head{margin-top:22px}.status{font-size:10px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.tv-mini{height:145px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div class="brand"><div class="logo">GM</div><div><h1>GLOBAL MARKET DASHBOARD</h1><div class="sub">全球市場總覽・股市指數 / VIX / 貴金屬 / 能源</div></div></div>
+  <div class="status">● TradingView 行情嵌入</div>
+</div></header>
+<main>
+  <div class="section-head"><div><h2>MARKET TICKER｜全球行情快覽</h2><p>主要市場報價與漲跌幅集中顯示</p></div><span class="tag">MARKET WATCH</span></div>
+  <div class="ticker"><div class="tradingview-widget-container">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+    {"symbols":[{"proName":"SP:SPX","title":"S&P 500"},{"proName":"NASDAQ:IXIC","title":"NASDAQ"},{"proName":"DJ:DJI","title":"道瓊"},{"proName":"CBOE:VIX","title":"VIX"},{"proName":"TVC:TWII","title":"台灣加權"},{"proName":"TVC:NI225","title":"日經225"},{"proName":"TVC:HSI","title":"恆生"},{"proName":"TVC:SSEC","title":"上證"},{"proName":"OANDA:XAUUSD","title":"黃金"},{"proName":"OANDA:XAGUSD","title":"白銀"},{"proName":"TVC:USOIL","title":"WTI原油"},{"proName":"TVC:UKOIL","title":"布蘭特原油"},{"proName":"TVC:DXY","title":"美元指數"},{"proName":"BITSTAMP:BTCUSD","title":"Bitcoin"}],"showSymbolLogo":true,"colorTheme":"dark","isTransparent":true,"displayMode":"adaptive","locale":"zh_TW"}
+    </script>
+  </div></div>
+
+  <div class="section-head"><div><h2>GLOBAL EQUITY INDICES｜全球主要股市</h2><p>美國核心指數與亞洲主要市場</p></div><span class="tag">EQUITIES</span></div>
+  <div class="grid" id="equities"></div>
+  <div class="section-head"><div><h2>VOLATILITY｜市場波動與恐慌</h2><p>觀察市場風險偏好與避險情緒</p></div><span class="tag">RISK MONITOR</span></div>
+  <div class="feature">
+    <section class="panel"><div class="panel-head"><strong>VIX｜CBOE Volatility Index</strong><span>恐慌指數走勢</span></div><div class="chart"><iframe src="https://www.tradingview.com/widgetembed/?frameElementId=tv_vix_chart&symbol=CBOE%3AVIX&interval=D&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=0b1220& studies=%5B%5D&theme=dark&style=1&timezone=Asia%2FTaipei&withdateranges=1&hidevolume=1&allow_symbol_change=1&details=1&hotlist=0&calendar=0&locale=zh_TW" title="VIX chart" allowtransparency="true" scrolling="no" allowfullscreen></iframe></div></section>
+    <aside class="panel"><div class="panel-head"><strong>VIX QUICK GUIDE</strong><span>一般市場觀察區間</span></div><div class="vix-box">
+      <div class="vix-title">CBOE VOLATILITY INDEX</div><div class="vix-number">VIX</div><div class="vix-note">VIX 反映市場對未來約 30 天美股波動的預期，常被稱為「恐慌指數」。它不是直接的股價方向指標。</div>
+      <div class="scale"></div><div class="scale-labels"><span>低波動</span><span>中等</span><span>偏高</span><span>高風險</span></div>
+      <div class="vix-levels">
+        <div class="level"><b style="color:#35d39a">低於 15</b><small>市場相對平穩</small></div>
+        <div class="level"><b style="color:#c7b75c">15–20</b><small>一般波動區間</small></div>
+        <div class="level"><b style="color:#e88b50">20–30</b><small>避險情緒升高</small></div>
+        <div class="level"><b style="color:#ff6b78">高於 30</b><small>市場壓力顯著</small></div>
+      </div>
+      <p class="vix-note" style="margin-top:16px">以上是常見的經驗觀察區間，並非固定預測或買賣訊號。請搭配指數趨勢、利率與信用市場判讀。</p>
+    </div></aside>
+  </div>
+
+  <div class="section-head"><div><h2>PRECIOUS METALS｜貴金屬</h2><p>避險資產與工業貴金屬價格</p></div><span class="tag">METALS</span></div>
+  <div class="grid" id="metals"></div>
+  <div class="section-head"><div><h2>ENERGY & MACRO｜能源與總經指標</h2><p>原油、天然氣、美元與加密資產</p></div><span class="tag">COMMODITIES</span></div>
+  <div class="grid" id="macro"></div>
+  <div class="disclaimer"><b>行情與資料提醒：</b>本網站使用 TradingView 公開嵌入式行情元件，實際報價、延遲時間、交易所資料授權與可用性依 TradingView 及各交易所規定為準；免費資料不保證即時。此頁僅供市場資訊觀察，不構成投資建議。VIX 區間為一般性參考。</div>
+</main>
+<footer>GLOBAL MARKET DASHBOARD · Personal market monitor · Data widgets by TradingView</footer>
+<script>
+const groups={
+equities:[
+ ["S&P 500","SP:SPX"],["NASDAQ Composite","NASDAQ:IXIC"],["Dow Jones","DJ:DJI"],["Russell 2000","TVC:RUT"],
+ ["台灣加權指數","TVC:TWII"],["日經 225","TVC:NI225"],["香港恆生","TVC:HSI"],["上證綜合","SSE:000001"]
+],
+metals:[
+ ["黃金現貨","OANDA:XAUUSD"],["白銀現貨","OANDA:XAGUSD"],["鉑金","NYMEX:PL1!"],["鈀金","NYMEX:PA1!"]
+],
+macro:[
+ ["WTI 原油","TVC:USOIL"],["布蘭特原油","TVC:UKOIL"],["美國天然氣","NYMEX:NG1!"],["美元指數 DXY","TVC:DXY"],["美元/日圓","FX:USDJPY"],["Bitcoin","BITSTAMP:BTCUSD"]
+]};
+function addCards(id,items){const root=document.getElementById(id);items.forEach(([name,symbol])=>{const card=document.createElement('article');card.className='quote-card';const safe=symbol.replace(/[^a-zA-Z0-9]/g,'_');card.innerHTML=`<div class="card-top"><div><div class="card-name">${name}</div><div class="card-symbol">${symbol}</div></div><span class="dot"></span></div><div class="tv-mini"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div></div>`;
+const widget=card.querySelector('.tradingview-widget-container');const script=document.createElement('script');script.src='https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js';script.async=true;script.type='text/javascript';script.text=JSON.stringify({symbol, width:'100%', height:'100%', locale:'zh_TW', dateRange:'1M', colorTheme:'dark', isTransparent:true, autosize:true, largeChartUrl:''});widget.appendChild(script);root.appendChild(card);});}
+Object.entries(groups).forEach(([id,items])=>addCards(id,items));
+</script>
+</body></html>
